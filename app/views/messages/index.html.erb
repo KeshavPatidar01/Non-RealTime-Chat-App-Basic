@@ -1,0 +1,32 @@
+<h1>Chat Room</h1>
+
+<div id="messages">
+  <% @messages.each do |message| %>
+    <p>
+      <strong><%= message.user.email %>:</strong> <%= message.content %>
+    </p>
+  <% end %>
+</div>
+
+<%= form_with(model: [@room, @message]) do |form| %>  <div class="field">
+    <%= form.label :content %>
+    <%= form.text_area :content, placeholder: "Type your message here...", rows: 5 %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Send Message" %>
+  </div>
+<% end %>
+
+
+
+<script>
+  // Form ko select karein
+  const form = document.getElementById('new_message_form');
+  
+  // Interval function jo form ko automatically submit karega
+  setInterval(function() {
+
+    location.reload();
+  }, 10000); // Har 10 seconds mein submit karein (10000ms)
+</script>

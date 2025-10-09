@@ -1,0 +1,7 @@
+<h1>Chat Rooms</h1>
+<ul>
+  <% @rooms.each do |room| %>
+    <li><%= link_to "Room #{room.id}", room_messages_path(room) %></li>
+  <% end %>
+</ul>
+<%= link_to "New Chat Room", new_room_path %>
